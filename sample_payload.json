@@ -1,0 +1,24 @@
+{
+  "_comment": "Two example records. JSON does not support comments, so the explanatory notes live under _comment keys. The 'valid' object passes every validation rule; the 'invalid_missing_email' object is missing the required 'email' field and will get an HTTP 400 from the Lambda.",
+
+  "valid": {
+    "_comment": "A complete, well-formed purchase event. Note the messy whitespace and mixed-case email — the Lambda cleans these automatically.",
+    "user_id": "u123",
+    "email": "Jane.Doe@Example.com",
+    "event_type": "purchase",
+    "amount": 49.99,
+    "timestamp": "2026-06-16T09:30:00Z",
+    "metadata": {
+      "source": "web",
+      "campaign": "summer_sale",
+      "items": 3
+    }
+  },
+
+  "invalid_missing_email": {
+    "_comment": "Missing the required 'email' field -> the Lambda returns HTTP 400 and writes nothing to S3 or DynamoDB.",
+    "user_id": "u999",
+    "event_type": "page_view",
+    "timestamp": "2026-06-16T09:31:00Z"
+  }
+}
